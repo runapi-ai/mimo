@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.1.6](https://github.com/runapi-ai/mimo/releases/tag/v0.1.6) - 2026-12-17
+
+### Added
+- Document text-only MiMo v2.6 Pro and Flash Chat Completions with synchronous and SSE responses.
+
+
 ## [v0.1.5](https://github.com/runapi-ai/mimo/releases/tag/v0.1.5) - 2026-09-28
 
 ### Fixed

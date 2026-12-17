@@ -21,9 +21,10 @@
 </div>
 <br/>
 
-Call MiMo through RunAPI with Chat Completions, Responses, or Messages. Point
-OpenAI-compatible clients at `https://runapi.ai/v1`, use `mimo-v2.5-pro` or
-`mimo-v2.5`, and keep billing on one RunAPI balance. This skill teaches Claude
+Call `mimo-v2.6-pro` or `mimo-v2.6-flash` through RunAPI with text-only OpenAI
+Chat Completions, synchronously or with SSE. MiMo 2.5 retains Chat Completions,
+Responses, and Messages support. Point OpenAI-compatible clients at
+`https://runapi.ai/v1` and keep billing on one RunAPI balance. This skill teaches Claude
 Code, Codex, Gemini CLI, Cursor, and 50+ agents how to configure MiMo clients.
 
 The canonical agent file is `skills/mimo/SKILL.md`.
@@ -109,12 +110,17 @@ print(response.choices[0].message.content)
 
 | Model ID | Notes |
 |---|---|
+| `mimo-v2.6-pro` | Text-only Chat Completions with synchronous or SSE responses |
+| `mimo-v2.6-flash` | Text-only Chat Completions with synchronous or SSE responses |
 | `mimo-v2.5-pro` | Higher-quality MiMo text generation |
 | `mimo-v2.5` | Efficient MiMo text generation |
 
 ## Protocol boundary
 
-- Basic text supports sync and SSE on Chat Completions, Responses, and Messages.
+- `mimo-v2.6-pro` and `mimo-v2.6-flash` support text-only Chat Completions
+  with synchronous and SSE responses. If supplied, `tool_choice` must be `auto`.
+- Both MiMo 2.5 models support basic text with sync and SSE on Chat Completions,
+  Responses, and Messages.
 - `mimo-v2.5` supports `text` and HTTP(S) `image_url` parts on synchronous Chat
   Completions requests.
 - `mimo-v2.5` Chat Completions accepts an optional `metadata` object with string
@@ -123,9 +129,9 @@ print(response.choices[0].message.content)
 - `mimo-v2.5` supports custom function calling and tool-result continuation on
   Chat Completions and native Anthropic Messages, with sync and SSE responses.
   Messages also accepts Claude Code adaptive thinking and text cache controls.
-- Pro and Responses support basic text only. Hosted tools, structured JSON
-  output, documents, audio, video, data URL images, streaming image requests,
-  and image input on Pro, Responses, or Messages remain unsupported.
+- `mimo-v2.5-pro` and MiMo 2.5 Responses support basic text only. Hosted tools,
+  structured JSON output, documents, audio, video, data URL images, streaming image requests,
+  and image input on `mimo-v2.5-pro`, Responses, or Messages remain unsupported.
 - Image parts accept only `type` and `image_url.url`; omit `detail`,
   `cache_control`, and other image extensions.
 - Responses preserve the requested canonical model ID.
